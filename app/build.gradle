@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.estudio.avatar'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.estudio.avatar'
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        app {
+            storeFile file('estudio.keystore')
+            storePassword 'estudioavatar'
+            keyAlias 'estudio'
+            keyPassword 'estudioavatar'
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.app }
+        debug { signingConfig signingConfigs.app }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
